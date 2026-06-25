@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Enrollment</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#12245c,#2746a3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:420px;
+    background:rgba(255,255,255,0.12);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    text-align:center;
+}
+
+h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#28c75a;
+    border:none;
+    color:white;
+    border-radius:10px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#22b14c;
+}
+
+.back{
+    display:block;
+    margin-top:15px;
+    color:white;
+    text-decoration:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Add Enrollment</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <select name="student">
+            <option disabled selected>Select Student</option>
+            {% for s in students %}
+            <option value="{{ s.id }}">{{ s.name }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="course">
+            <option disabled selected>Select Course</option>
+            {% for c in courses %}
+            <option value="{{ c.id }}">{{ c.course_name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Enroll</button>
+    </form>
+
+    <a href="{% url 'enrollment_list' %}" class="back">← Back</a>
+
+</div>
+
+</body>
+</html>

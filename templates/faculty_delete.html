@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Faculty</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI",sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#12245c,#2746a3);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .box{
+            width:420px;
+            background:rgba(255,255,255,0.12);
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+            text-align:center;
+        }
+
+        h2{
+            color:#ff4d4d;
+            margin-bottom:15px;
+        }
+
+        p{
+            color:white;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 20px;
+            border-radius:10px;
+            text-decoration:none;
+            color:white;
+            font-weight:bold;
+            margin:5px;
+        }
+
+        .delete{
+            background:#dc3545;
+        }
+
+        .cancel{
+            background:#28c75a;
+        }
+
+        .delete:hover{
+            background:#c82333;
+        }
+
+        .cancel:hover{
+            background:#22b14c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Delete Faculty</h2>
+
+    <p>Are you sure you want to delete <b>{{ faculty.name }}</b>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn delete">Yes Delete</button>
+    </form>
+
+    <a href="{% url 'faculty_list' %}" class="btn cancel">Cancel</a>
+
+</div>
+
+</body>
+</html>

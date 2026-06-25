@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Attendance</title>
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            background: linear-gradient(135deg, #12245c, #2746a3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container{
+            width: 550px;
+            background: rgba(255,255,255,0.12);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        h2{
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+
+        label{
+            display: block;
+            color: white;
+            margin-bottom: 8px;
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        input, select{
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input[readonly]{
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .btn{
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            background: #28c75a;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover{
+            background: #22b14c;
+        }
+
+        .back{
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back:hover{
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Update Attendance</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Student Name</label>
+        <input type="text" name="student_name" value="{{ attendance.student.name }}" readonly>
+
+        <label>Course</label>
+        <input type="text" name="course" value="{{ attendance.course }}" readonly>
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Present" {% if attendance.status == "Present" %}selected{% endif %}>Present</option>
+            <option value="Absent" {% if attendance.status == "Absent" %}selected{% endif %}>Absent</option>
+        </select>
+
+        <button type="submit" class="btn">Update</button>
+    </form>
+
+    <a href="/attendance-list/" class="back">← Back to Attendance List</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Courses</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI",sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#12245c,#2746a3);
+            padding:40px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+            background:rgba(255,255,255,0.12);
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            text-align:center;
+            color:white;
+            margin-bottom:30px;
+        }
+
+        .add-btn{
+            display:inline-block;
+            background:#28c75a;
+            color:white;
+            text-decoration:none;
+            padding:12px 20px;
+            border-radius:10px;
+            font-weight:bold;
+            margin-bottom:20px;
+        }
+
+        .add-btn:hover{
+            background:#22b14c;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+        }
+
+        th{
+            background:#1e3c8a;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        .edit-btn{
+            background:#28c75a;
+            color:white;
+            padding:8px 15px;
+            text-decoration:none;
+            border-radius:6px;
+            margin-right:5px;
+        }
+
+        .edit-btn:hover{
+            background:#22b14c;
+        }
+
+        .delete-btn{
+            background:#dc3545;
+            color:white;
+            padding:8px 15px;
+            text-decoration:none;
+            border-radius:6px;
+        }
+
+        .delete-btn:hover{
+            background:#c82333;
+        }
+
+        .empty-row{
+            text-align:center;
+            font-weight:bold;
+        }
+        .back-btn{
+display:inline-block;
+margin-top:20px;
+background:#28c75a;
+color:white;
+padding:12px 20px;
+text-decoration:none;
+border-radius:10px;
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Course List</h1>
+
+    <a href="{% url 'add_course' %}" class="add-btn">
+        Add Course
+    </a>
+
+    <table>
+        <tr>
+            <th>Course Name</th>
+            <th>Course Code</th>
+            <th>Credits</th>
+            <th>Faculty</th>
+            <th>Action</th>
+        </tr>
+
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.course_name }}</td>
+            <td>{{ course.course_code }}</td>
+            <td>{{ course.credits }}</td>
+            <td>{{ course.faculty }}</td>
+
+            <td>
+                <a href="{% url 'course_update' course.id %}" class="edit-btn">
+                    Edit
+                </a>
+
+                <a href="{% url 'course_delete' course.id %}" class="delete-btn">
+                    Delete
+                </a>
+            </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5" class="empty-row">
+                No Courses Available
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+    
+
+<div style="text-align:center; margin-top:20px;">
+
+    {% if request.user.is_superuser %}
+        <a href="{% url 'admin_dashboard' %}" class="add-btn">
+            ← Back to Admin Dashboard
+        </a>
+    {% else %}
+        <a href="{% url 'faculty_dashboard' %}" class="add-btn">
+            ← Back to Faculty Dashboard
+        </a>
+    {% endif %}
+
+</div>
+</div>
+
+</body>
+</html>

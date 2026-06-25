@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Students</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#12245c,#2746a3);
+padding:40px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+background:rgba(255,255,255,0.12);
+padding:30px;
+border-radius:20px;
+box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+color:white;
+margin-bottom:25px;
+}
+
+.add-btn{
+display:inline-block;
+background:#28c75a;
+color:white;
+text-decoration:none;
+padding:12px 20px;
+border-radius:10px;
+font-weight:bold;
+margin-bottom:20px;
+}
+
+table{
+width:100%;
+background:white;
+border-collapse:collapse;
+border-radius:10px;
+overflow:hidden;
+}
+
+th{
+background:#1e3c8a;
+color:white;
+padding:15px;
+}
+
+td{
+padding:15px;
+text-align:center;
+border-bottom:1px solid #ddd;
+}
+
+.edit-btn{
+background:#28c75a;
+color:white;
+padding:8px 15px;
+text-decoration:none;
+border-radius:5px;
+}
+
+.delete-btn{
+background:#dc3545;
+color:white;
+padding:8px 15px;
+text-decoration:none;
+border-radius:5px;
+margin-left:5px;
+}
+
+.back-btn{
+display:inline-block;
+margin-top:20px;
+background:#1e3c8a;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student List</h1>
+
+<a href="{% url 'add_student' %}" class="add-btn">
+Add Student
+</a>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Semester</th>
+<th>Action</th>
+</tr>
+
+{% for student in students %}
+
+<tr>
+
+<td>{{ student.name }}</td>
+<td>{{ student.email }}</td>
+<td>{{ student.department }}</td>
+<td>{{ student.semester }}</td>
+
+<td>
+
+<a href="{% url 'student_update' student.id %}"
+class="edit-btn">
+Edit
+</a>
+
+<a href="{% url 'student_delete' student.id %}"
+class="delete-btn">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="5">
+No Students Found
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+<a href="{% url 'admin_dashboard' %}"
+class="back-btn">
+Back to Dashboard
+</a>
+
+</div>
+
+</body>
+</html>

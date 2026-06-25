@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Form</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#12245c,#2746a3);
+}
+
+.container{
+    width:550px;
+    background:rgba(255,255,255,0.12);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+h2{
+    color:white;
+    text-align:center;
+    margin-bottom:30px;
+}
+
+label{
+    color:white;
+    display:block;
+    margin-top:15px;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+}
+
+.btn{
+    width:100%;
+    padding:15px;
+    margin-top:20px;
+    background:#28c75a;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#22b14c;
+}
+
+.back-btn{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    color:white;
+    text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Add / Update Student</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<label>Name</label>
+<input type="text"
+name="name"
+value="{{ student.name|default:'' }}"
+required>
+
+<label>Email</label>
+<input type="email"
+name="email"
+value="{{ student.email|default:'' }}"
+required>
+
+<label>Department</label>
+<input type="text"
+name="department"
+value="{{ student.department|default:'' }}"
+required>
+
+<label>Semester</label>
+<input type="number"
+name="semester"
+value="{{ student.semester|default:'' }}"
+required>
+
+<button type="submit" class="btn">
+Save Student
+</button>
+
+</form>
+
+<a href="{% url 'student_list' %}" class="back-btn">
+Back to Students
+</a>
+
+</div>
+
+</body>
+</html>

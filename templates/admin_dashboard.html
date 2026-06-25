@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI",sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#12245c,#2746a3);
+            padding:40px;
+        }
+
+        .container{
+            max-width:1100px;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            color:white;
+            margin-bottom:40px;
+            font-size:42px;
+        }
+
+        .stats{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+            gap:25px;
+            margin-bottom:40px;
+        }
+
+        .stat-card{
+            background:rgba(255,255,255,0.12);
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .stat-card h2{
+            color:white;
+            font-size:40px;
+            margin-bottom:10px;
+        }
+
+        .stat-card p{
+            color:#e0e0e0;
+            font-size:18px;
+        }
+
+        .actions{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.12);
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .card h3{
+            color:white;
+            margin-bottom:15px;
+        }
+
+        .card p{
+            color:#e0e0e0;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 25px;
+            background:#28c75a;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#22b14c;
+        }
+
+        .logout{
+            text-align:center;
+            margin-top:40px;
+        }
+
+        .logout a{
+            display:inline-block;
+            padding:12px 25px;
+            background:#dc3545;
+            color:white;
+            text-decoration:none;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .logout a:hover{
+            background:#c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h2>{{ students }}</h2>
+            <p>Total Students</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ faculty }}</h2>
+            <p>Total Faculty</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ courses }}</h2>
+            <p>Total Courses</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>{{ enrollments }}</h2>
+            <p>Total Enrollments</p>
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        
+    <div class="card">
+        <h3>Students</h3>
+        <p>View registered students.</p>
+        <a href="{% url 'student_list' %}" class="btn">
+            Manage Students
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Faculty</h3>
+        <p>View faculty members.</p>
+        <a href="{% url 'faculty_list' %}" class="btn">
+            Manage Faculty
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Courses</h3>
+        <p>Create and manage courses.</p>
+        <a href="{% url 'course_list' %}" class="btn">
+            Manage Courses
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Enrollments</h3>
+        <p>View enrolled courses.</p>
+        <a href="{% url 'enrollment_list' %}" class="btn">
+            Manage Enrollments
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Attendance</h3>
+        <p>View attendance records.</p>
+        <a href="{% url 'attendance_list' %}" class="btn">
+            Manage Attendance
+        </a>
+    </div>
+
+    <div class="card">
+        <h3>Grades</h3>
+        <p>View student grades.</p>
+        <a href="{% url 'grade_list' %}" class="btn">
+            Manage Grades
+        </a>
+    </div>
+
+</div>
+        
+    </div>
+
+    <div class="logout">
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Grades</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#12245c,#2746a3);
+            padding:30px;
+        }
+
+        .container{
+            width:800px;
+            background:rgba(255,255,255,0.12);
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2{
+            text-align:center;
+            color:white;
+            margin-bottom:30px;
+            font-size:32px;
+        }
+
+        label{
+            display:block;
+            color:white;
+            margin-bottom:10px;
+            font-size:18px;
+        }
+
+        select{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            font-size:16px;
+            margin-bottom:20px;
+            outline:none;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+            margin-top:15px;
+        }
+
+        th{
+            background:#1e3c8a;
+            color:white;
+            padding:15px;
+            text-align:center;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        td input{
+            width:100%;
+            padding:10px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            outline:none;
+        }
+
+        .btn{
+            width:100%;
+            padding:15px;
+            margin-top:25px;
+            background:#28c75a;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .btn:hover{
+            background:#22b14c;
+        }
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#dc3545;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Add Grades</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Course</label>
+
+        <select name="course">
+            <option value="">
+    -- Select Course --
+</option>
+
+{% for course in courses %}
+<option value="{{ course.id }}">
+    {{ course.course_name }}
+</option>
+{% endfor %}
+            
+        </select>
+
+        <table>
+            <tr>
+    <th>Student Name</th>
+    <th>Marks</th>
+    <th>Grade</th>
+</tr>
+            {% for student in students %}
+
+<tr>
+
+    <td>{{ student.name }}</td>
+
+    <td>
+        <input type="number"
+               name="marks_{{ student.id }}"
+               placeholder="Enter Marks">
+    </td>
+
+    <td>
+        <input type="text"
+               name="grade_{{ student.id }}"
+               placeholder="Enter Grade">
+    </td>
+
+</tr>
+
+{% endfor %}
+        </table>
+
+        <button type="submit" class="btn">
+            Submit Grades
+        </button>
+
+    </form>
+<a href="{% url 'faculty_dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SCMS</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+            color:white;
+        }
+
+        /* NAVBAR */
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 80px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(10px);
+        }
+
+        .navbar h2{
+            font-size:28px;
+        }
+
+        .navbar a{
+            color:white;
+            text-decoration:none;
+            font-size:16px;
+            font-weight:500;
+        }
+
+        .navbar a:hover{
+            color:#93c5fd;
+        }
+
+        /* TITLE */
+        .title{
+            text-align:center;
+            margin-top:60px;
+            font-size:45px;
+            font-weight:bold;
+        }
+
+        .subtitle{
+            text-align:center;
+            margin-top:10px;
+            color:#e2e8f0;
+            font-size:18px;
+        }
+
+        /* CARDS */
+        .container{
+            display:flex;
+            justify-content:center;
+            flex-wrap:wrap;
+            gap:25px;
+            margin-top:60px;
+            padding:20px;
+        }
+
+        .card{
+            width:230px;
+            padding:25px;
+            border-radius:15px;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(10px);
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+            text-align:center;
+            transition:0.3s;
+            cursor:pointer;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            background:rgba(255,255,255,0.15);
+        }
+
+        .card h3{
+            margin-bottom:10px;
+            font-size:20px;
+        }
+
+        .card p{
+            color:#dbeafe;
+            font-size:14px;
+        }
+
+        /* LOGOUT BUTTON */
+        .logout{
+            display:block;
+            width:150px;
+            margin:60px auto;
+            padding:12px;
+            text-align:center;
+            background:#ef4444;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+            transition:0.3s;
+        }
+
+        .logout:hover{
+            background:#dc2626;
+            transform:translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:768px){
+            .title{
+                font-size:30px;
+            }
+
+            .container{
+                flex-direction:column;
+                align-items:center;
+            }
+
+            .navbar{
+                padding:15px 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>SCMS</h2>
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+    <!-- TITLE -->
+    <div class="title">
+        Student Dashboard
+    </div>
+
+    <div class="subtitle">
+        Manage your courses, attendance and academic performance
+    </div>
+
+    <!-- CARDS -->
+    <div class="container">
+
+        
+
+        <div class="card">
+            <h3>Enroll Course</h3>
+            <p>Register new subjects</p>
+            <a href="{% url 'enrollment' %}" class="btn">enroll course</a>
+        </div>
+
+        <div class="card">
+            <h3>Attendance</h3>
+            <p>Check attendance records</p>
+            <a href="{% url 'attendance_view' %}" class="btn">view attendance</a>
+        </div>
+
+        <div class="card">
+            <h3>Grades</h3>
+            <p>View marks & performance</p>
+            <a href="{% url 'grades_view' %}" class="btn">view grades</a>
+        </div>
+
+    </div>
+
+    <!-- LOGOUT -->
+    <a href="{% url 'logout' %}" class="logout">
+        Logout
+    </a>
+    
+
+</body>
+
+</html>

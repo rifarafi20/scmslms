@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Form</title>
+</head>
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #12245c, #2746a3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container{
+    width: 550px;
+    background: rgba(255,255,255,0.12);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+h2{
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+    font-size: 32px;
+}
+
+label{
+    display: block;
+    color: white;
+    margin-bottom: 8px;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+input{
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.button-group{
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn,
+.cancel-btn{
+    flex: 1;
+    padding: 15px;
+    background: #28c75a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.btn:hover,
+.cancel-btn:hover{
+    background: #22b14c;
+}
+.cancel-btn:hover{
+    text-decoration: underline;
+    background: #22b14c;
+}
+select{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    outline:none;
+}
+</style>
+<body>
+<div class="container">
+<h2>Add / Update Course</h2>
+<form method="POST">
+    {% csrf_token %}
+    <label>Course Name</label>
+<input type="text"
+       name="course_name"
+       value="{{ course.course_name|default:'' }}"
+       placeholder="Enter Course Name"
+       required>
+
+<label>Course Code</label>
+<input type="text"
+       name="course_code"
+       value="{{ course.course_code|default:'' }}"
+       placeholder="Enter Course Code"
+       required>
+
+<label>Credits</label>
+<input type="number"
+       name="credits"
+       value="{{ course.credits|default:'' }}"
+       placeholder="Enter Credits"
+       required>
+    <label>Faculty</label>
+    <select name="faculty" required>
+    <option value="">Select Faculty</option>
+
+    {% for faculty in faculties %}
+    <option value="{{ faculty.id }}"
+        {% if course and course.faculty.id == faculty.id %}
+            selected
+        {% endif %}>
+        {{ faculty.name }}
+    </option>
+    {% endfor %}
+</select>
+
+
+    <div class="button-group">
+    <button type="submit" class="btn">Save Course</button>
+
+    <a href="{% url 'course_list' %}" class="cancel-btn">
+        Cancel
+    </a>
+</div>
+    
+</form>
+</div>
+
+</body>
+</html>

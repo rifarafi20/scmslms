@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Management</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#12245c,#2746a3);
+            padding:30px;
+        }
+
+        .container{
+            width:1000px;
+            margin:auto;
+            background:rgba(255,255,255,0.12);
+            padding:40px;
+            border-radius:20px;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2{
+            text-align:center;
+            color:white;
+            margin-bottom:25px;
+            font-size:32px;
+        }
+
+        label{
+            display:block;
+            color:white;
+            margin-bottom:8px;
+            font-size:18px;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:10px;
+            font-size:16px;
+            margin-bottom:20px;
+            outline:none;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:10px;
+            overflow:hidden;
+            margin-top:20px;
+        }
+
+        th{
+            background:#1e3c8a;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #ddd;
+        }
+
+        .btn{
+            width:100%;
+            padding:15px;
+            margin-top:20px;
+            background:#28c75a;
+            color:white;
+            border:none;
+            border-radius:10px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        .btn:hover{
+            background:#22b14c;
+        }
+
+        .update-btn{
+            background:#28c75a;
+            color:white;
+            border:none;
+            padding:8px 15px;
+            border-radius:5px;
+            cursor:pointer;
+            font-weight:bold;
+        }
+
+        .update-btn:hover{
+            background:#22b14c;
+        }
+
+        .section-title{
+            color:white;
+            margin-top:40px;
+            margin-bottom:10px;
+            text-align:center;
+            font-size:28px;
+        }
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#dc3545;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:bold;
+        }
+
+        .back-btn:hover{
+            background:#c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Mark Attendance</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Course</label>
+
+        <select name="course" required>
+
+            <option value="">
+                -- Select Course --
+            </option>
+
+            {% for course in courses %}
+            <option value="{{ course.id }}">
+                {{ course.course_name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Date</label>
+
+        <input type="date" name="date" required>
+
+        <table>
+
+            <tr>
+                <th>Student Name</th>
+                <th>Status</th>
+            </tr>
+
+            {% for student in students %}
+
+            <tr>
+
+                <td>
+                    {{ student.name }}
+                </td>
+
+                <td>
+
+                    <select name="status_{{ student.id }}">
+
+                        <option value="Present">
+                            Present
+                        </option>
+
+                        <option value="Absent">
+                            Absent
+                        </option>
+
+                    </select>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <button type="submit" class="btn">
+            Submit Attendance
+        </button>
+
+    </form>
+
+    <h2 class="section-title">
+        Attendance Records
+    </h2>
+
+    <table>
+
+        <tr>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for attendance in attendance_records %}
+
+        <tr>
+
+            <td>{{ attendance.student.name }}</td>
+
+            <td>{{ attendance.course.course_name }}</td>
+
+            <td>{{ attendance.date }}</td>
+
+            <td>{{ attendance.status }}</td>
+
+            <td>
+
+                <a href="{% url 'attendance_update' attendance.id %}">
+                    <button type="button" class="update-btn">
+                        Update
+                    </button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="5">
+                No Attendance Records Found
+            </td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+<a href="{% url 'student_dashboard' %}" class="back-btn">
+        Back to Dashboard
+    </a>
+</div>
+
+</body>
+</html>

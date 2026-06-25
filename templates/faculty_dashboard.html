@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty Dashboard</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI", sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#12245c,#2746a3);
+            padding:40px;
+        }
+
+        .container{
+            max-width:1000px;
+            margin:auto;
+        }
+
+        h1{
+            text-align:center;
+            color:white;
+            margin-bottom:40px;
+            font-size:40px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:25px;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.12);
+            padding:30px;
+            border-radius:20px;
+            text-align:center;
+            box-shadow:0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .card h2{
+            color:white;
+            margin-bottom:15px;
+        }
+
+        .card p{
+            color:#e0e0e0;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            background:#28c75a;
+            color:white;
+            text-decoration:none;
+            padding:12px 25px;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#22b14c;
+        }
+
+        .logout{
+            text-align:center;
+            margin-top:40px;
+        }
+
+        .logout a{
+            background:#dc3545;
+            color:white;
+            text-decoration:none;
+            padding:12px 25px;
+            border-radius:10px;
+            font-weight:bold;
+        }
+
+        .logout a:hover{
+            background:#c82333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Faculty Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Course Management</h2>
+            <p>View and manage course details.</p>
+            <a href="{% url 'course_list' %}" class="btn">
+                Manage Courses
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Attendance</h2>
+            <p>Record student attendance.</p>
+            <a href="{% url 'attendance' %}" class="btn">
+                Mark Attendance
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>Grades</h2>
+            <p>Add and update student grades.</p>
+            <a href="{% url 'grades' %}" class="btn">
+                Manage Grades
+            </a>
+        </div>
+
+    </div>
+
+    <div class="logout">
+        <a href="{% url 'logout' %}">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+
+</body>
+</html>

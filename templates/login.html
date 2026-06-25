@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SCMS</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            background:linear-gradient(135deg,#0f172a,#1e3a8a,#2563eb);
+            color:white;
+        }
+
+        .navbar{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:20px 80px;
+            background:rgba(255,255,255,0.08);
+            backdrop-filter:blur(10px);
+        }
+
+        .navbar h2{
+            font-size:28px;
+            letter-spacing:1px;
+        }
+
+        .navbar span{
+            color:#cbd5e1;
+        }
+
+        .card{
+            width:380px;
+            margin:80px auto;
+            padding:30px;
+            border-radius:15px;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(10px);
+            box-shadow:0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        label{
+            font-size:14px;
+            color:#e2e8f0;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-top:6px;
+            margin-bottom:15px;
+            border:none;
+            border-radius:8px;
+            outline:none;
+            font-size:15px;
+        }
+
+        input:focus{
+            box-shadow:0 0 10px rgba(59,130,246,0.8);
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:8px;
+            background:#22c55e;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        button:hover{
+            background:#16a34a;
+            transform:translateY(-2px);
+        }
+
+        .text{
+            text-align:center;
+            margin-top:15px;
+            color:#e2e8f0;
+        }
+
+        a{
+            color:#93c5fd;
+            text-decoration:none;
+        }
+
+        a:hover{
+            text-decoration:underline;
+        }
+
+        .error{
+            background:#ef4444;
+            padding:10px;
+            border-radius:8px;
+            margin-bottom:10px;
+            text-align:center;
+        }
+
+        .success{
+            background:#22c55e;
+            padding:10px;
+            border-radius:8px;
+            margin-bottom:10px;
+            text-align:center;
+        }
+
+        @media(max-width:500px){
+            .card{
+                width:90%;
+            }
+
+            .navbar{
+                padding:15px 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>SCMS</h2>
+        <span>Login</span>
+    </div>
+
+    <div class="card">
+
+        <h2>Login</h2>
+
+        <!-- Django Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}error{% else %}success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Enter username" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>
